@@ -1,26 +1,113 @@
 @import "tailwindcss";
+@plugin "tailwindcss-animate";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* ── Citrus Zest palette ── */
+  --color-background: #fff5ed;
+  --color-surface: #fff5ed;
+  --color-surface-bright: #fff5ed;
+  --color-surface-dim: #ffcb93;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #ffeedf;
+  --color-surface-container: #ffe4c9;
+  --color-surface-container-high: #ffddba;
+  --color-surface-container-highest: #ffd6ab;
+  --color-surface-variant: #ffd6ab;
+  --color-surface-tint: #8c4a00;
+
+  --color-on-background: #452800;
+  --color-on-surface: #452800;
+  --color-on-surface-variant: #7a5426;
+
+  --color-primary: #8c4a00;
+  --color-primary-dim: #7b4000;
+  --color-primary-container: #fd8b00;
+  --color-primary-fixed: #fd8b00;
+  --color-primary-fixed-dim: #ea8000;
+  --color-on-primary: #fff0e7;
+  --color-on-primary-container: #442100;
+  --color-on-primary-fixed: #180800;
+  --color-on-primary-fixed-variant: #512800;
+  --color-inverse-primary: #fd8b00;
+
+  --color-secondary: #6c5a00;
+  --color-secondary-dim: #5e4e00;
+  --color-secondary-container: #ffd709;
+  --color-secondary-fixed: #ffd709;
+  --color-secondary-fixed-dim: #efc900;
+  --color-on-secondary: #fff2cd;
+  --color-on-secondary-container: #5b4b00;
+  --color-on-secondary-fixed: #453900;
+  --color-on-secondary-fixed-variant: #665500;
+
+  --color-tertiary: #6f5900;
+  --color-tertiary-dim: #614d00;
+  --color-tertiary-container: #ffd33a;
+  --color-tertiary-fixed: #ffd33a;
+  --color-tertiary-fixed-dim: #efc52b;
+  --color-on-tertiary: #fff2d3;
+  --color-on-tertiary-container: #5c4900;
+  --color-on-tertiary-fixed: #453600;
+  --color-on-tertiary-fixed-variant: #675200;
+
+  --color-outline: #986f3f;
+  --color-outline-variant: #d4a46f;
+
+  --color-error: #b02500;
+  --color-error-dim: #b92902;
+  --color-error-container: #f95630;
+  --color-on-error: #ffefec;
+  --color-on-error-container: #520c00;
+
+  --color-inverse-surface: #190b00;
+  --color-inverse-on-surface: #c29461;
+
+  /* ── Typography ── */
+  --font-display: var(--font-plus-jakarta-sans), sans-serif;
+  --font-body: var(--font-be-vietnam-pro), sans-serif;
+  --font-headline: var(--font-plus-jakarta-sans), sans-serif;
+  --font-label: var(--font-be-vietnam-pro), sans-serif;
+
+  /* ── Border radius ── */
+  --radius: 1rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+  --radius-full: 9999px;
+
+  /* ── Spacing ── */
+  --spacing-safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-outline-variant);
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    font-family: var(--font-body);
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-headline);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Hero gradient – matches design */
+.hero-gradient {
+  background: linear-gradient(180deg, #190b00 0%, #8c4a00 100%);
+}
+
+/* Glass nav */
+.glass-nav {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 }
